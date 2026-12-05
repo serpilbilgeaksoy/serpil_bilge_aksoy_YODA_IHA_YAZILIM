@@ -1,5 +1,5 @@
 # PROJE: OPENCV İLE YÜZ TESPİTİ, HAREKET İZİ VE SAYAÇ UYGULAMASI
-# 1. Kamerada (veya videoda) yüz tespit edip etrafına bounding box çizer.
+# 1. Kamerada yüz tespit edip etrafına bounding box çizer.
 # 2. Bounding box'ın merkez koordinatlarını sol üst köşeye yazdırır.
 # 3. Son 60 merkez noktayı kaydedip birleştirerek yüzün hareketini görselleştirir.
 # 4. Yüz ilk tespit edildiğinde sayaç başlatır, süreyi sağ üst köşeye yazdırır
@@ -13,7 +13,7 @@ faceCascade = cv2.CascadeClassifier(
     cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 )
 
-# 0 yazarak bilgisayar kamerasını açıyoruz (video için dosya adını yazabiliriz)
+# 0 yazarak bilgisayar kamerasını açıyoruz.
 cap = cv2.VideoCapture(0)
 
 # Son 60 merkez noktayı (x, y) şeklinde saklayacağımız liste
@@ -24,7 +24,7 @@ baslangic_zamani = None
 gecen_sure = 0.0
 
 while True:
-    # Kameradan yeni bir kare (frame) okuyoruz
+    # Kameradan yeni bir frame okuyoruz
     success, img = cap.read()
     if not success:
         break
@@ -52,7 +52,7 @@ while True:
         merkez_x = x + w // 2
         merkez_y = y + h // 2
 
-        # Yüzün etrafına yeşil renkte bounding box (dikdörtgen) çiziyoruz
+        # Yüzün etrafına yeşil renkte bounding box çiziyoruz
         cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
         # Bounding box'ın merkezine kırmızı bir nokta koyuyoruz
@@ -93,8 +93,8 @@ while True:
     # Görüntüyü ekranda gösteriyoruz
     cv2.imshow("Yuz Takip", img)
 
-    # 'q' tuşuna basıldığında döngüden çıkıyoruz
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+    # 'e' tuşuna basıldığında döngüden çıkıyoruz
+    if cv2.waitKey(1) & 0xFF == ord('e'):
         break
 
 # Kamerayı serbest bırakıp tüm pencereleri kapatıyoruz
